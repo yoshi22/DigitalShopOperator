@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "店舗デジタル店長",
+    "slug": "dso-mobile",
+    "version": "1.0.0",
+    "scheme": "dso",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F2EC"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "jp.digitalshopoperator.mobile"
+    },
+    "android": {
+      "package": "jp.digitalshopoperator.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2C6B49"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#2C6B49"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*.local
+
+# Expo mobile app
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/ios/
+mobile/android/
