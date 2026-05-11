@@ -6,11 +6,37 @@ const BASE_URL = Constants.expoConfig?.extra?.apiBase ?? "https://dso.example.jp
 const ACCESS_TOKEN_KEY  = "dso_access_token";
 const REFRESH_TOKEN_KEY = "dso_refresh_token";
 
+export class ApiError extends Error {
+  constructor(message, { status, payload } = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.payload = payload;
+  }
+}
+
+function apiUrl(path) {
+  return path.startsWith("http") ? path : `${BASE_URL}${path}`;
+}
+
+async function readJson(res) {
+  return res.json().catch(() => null);
+}
+
+async function assertOk(res, fallbackMessage) {
+  if (res.ok) return;
+  const payload = await readJson(res);
+  throw new ApiError(payload?.error ?? fallbackMessage, {
+    status: res.status,
+    payload,
+  });
+}
+
 async function refreshAccessToken() {
   const refreshToken = await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
   if (!refreshToken) return null;
   try {
-    const res = await fetch(`${BASE_URL}/api/auth/mobile/refresh`, {
+    const res = await fetch(apiUrl("/api/auth/mobile/refresh"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refreshToken }),
@@ -33,7 +59,7 @@ export async function apiFetch(path, options = {}) {
       ...(options.headers ?? {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
-    return fetch(`${BASE_URL}${path}`, { ...options, headers });
+    return fetch(apiUrl(path), { ...options, headers });
   };
 
   let res = await doFetch(accessToken);
@@ -51,8 +77,8 @@ export async function apiFetch(path, options = {}) {
 
 export async function apiGet(path) {
   const res = await apiFetch(path);
-  if (!res.ok) throw new Error(`GET ${path} failed: ${res.status}`);
-  return res.json();
+  await assertOk(res, `GET ${path} failed: ${res.status}`);
+  return readJson(res);
 }
 
 export async function apiPost(path, body) {
@@ -60,9 +86,6 @@ export async function apiPost(path, body) {
     method: "POST",
     body: JSON.stringify(body),
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: res.statusText }));
-    throw new Error(err.error ?? `POST ${path} failed: ${res.status}`);
-  }
-  return res.json();
+  await assertOk(res, `POST ${path} failed: ${res.status}`);
+  return readJson(res);
 }

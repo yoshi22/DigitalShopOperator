@@ -5,6 +5,7 @@ import {
 } from "react-native";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiPost } from "../../lib/api.js";
+import { APPROVAL_ACTIONS, APPROVAL_TARGET_TYPES, isOwnerPendingReply } from "../../lib/contracts.js";
 import { StatusBadge } from "../../lib/components/StatusBadge.jsx";
 import { Stars } from "../../lib/components/Stars.jsx";
 import { colors, spacing, radius } from "../../lib/theme.js";
@@ -119,7 +120,7 @@ export default function ReviewsScreen() {
 
   const approveMutation = useMutation({
     mutationFn: ({ replyId, action, comment }) =>
-      apiPost("/api/approvals", { targetType: "reply", targetId: replyId, action, comment }),
+      apiPost("/api/approvals", { targetType: APPROVAL_TARGET_TYPES.reply, targetId: replyId, action, comment }),
     onMutate: ({ replyId }) => setProcessingId(replyId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["reviews-pending"] });
@@ -130,8 +131,8 @@ export default function ReviewsScreen() {
   });
 
   const items = data?.reviews ?? [];
-  const pending = items.filter(r => r.reply?.state === "operator_reviewed");
-  const approved = items.filter(r => r.reply?.state !== "operator_reviewed");
+  const pending = items.filter(isOwnerPendingReply);
+  const approved = items.filter(r => !isOwnerPendingReply(r));
 
   if (isLoading) {
     return (
@@ -167,8 +168,8 @@ export default function ReviewsScreen() {
           expanded={expandedId === item.id}
           onToggle={() => setExpandedId(expandedId === item.id ? null : item.id)}
           loading={processingId === item.reply?.id}
-          onApprove={(replyId) => approveMutation.mutate({ replyId, action: "approve" })}
-          onRevise={(replyId, comment) => approveMutation.mutate({ replyId, action: "revise", comment })}
+          onApprove={(replyId) => approveMutation.mutate({ replyId, action: APPROVAL_ACTIONS.approve })}
+          onRevise={(replyId, comment) => approveMutation.mutate({ replyId, action: APPROVAL_ACTIONS.revise, comment })}
         />
       ))}
 

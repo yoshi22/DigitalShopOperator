@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>店舗デジタル店長AI — Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  body { margin: 0; }
+  /* Tweaks-driven accent overrides */
+  :root[data-accent="green"] {
+    --p-50:#EEF5F0; --p-100:#DCEAE0; --p-200:#B7D4C0; --p-300:#8FBA9C;
+    --p-400:#5C9876; --p-500:#2C6B49; --p-600:#235739; --p-700:#1A4332; --p-800:#122F23;
+  }
+  :root[data-accent="teal"] {
+    --p-50:#E9F2F2; --p-100:#CFE3E2; --p-200:#A5CBC9; --p-300:#7AB1AE;
+    --p-400:#52938F; --p-500:#1F6E69; --p-600:#185855; --p-700:#114540; --p-800:#0B302C;
+  }
+  :root[data-accent="navy"] {
+    --p-50:#EEF1F7; --p-100:#DCE2EE; --p-200:#B6C2D8; --p-300:#8B9CC0;
+    --p-400:#5F76A2; --p-500:#2E4A7E; --p-600:#243B66; --p-700:#1B2D4F; --p-800:#121F37;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="screens/lp.jsx"></script>
+<script type="text/babel" src="screens/diagnostic.jsx"></script>
+<script type="text/babel" src="screens/operator.jsx"></script>
+<script type="text/babel" src="screens/store-detail.jsx"></script>
+<script type="text/babel" src="screens/review-reply.jsx"></script>
+<script type="text/babel" src="screens/calendar.jsx"></script>
+<script type="text/babel" src="screens/approval.jsx"></script>
+<script type="text/babel" src="screens/report.jsx"></script>
+<script type="text/babel" src="screens/templates.jsx"></script>
+<script type="text/babel" src="screens/extras.jsx"></script>
+<script type="text/babel" src="screens/mobile.jsx"></script>
+<script type="text/babel" src="app-shell.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "green",
+  "hideChrome": false,
+  "view": "canvas"
+}/*EDITMODE-END*/;
+
+const App = () => {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-accent", t.accent);
+  }, [t.accent]);
+
+  if (t.view === "app") {
+    return (
+      <>
+        <AppShell />
+        <TweaksPanel title="Tweaks">
+          <TweakSection label="表示モード">
+            <TweakRadio label="View" value={t.view}
+              options={[{ value: "canvas", label: "Canvas" }, { value: "app", label: "App" }]}
+              onChange={v => setTweak("view", v)} />
+          </TweakSection>
+          <TweakSection label="アクセントカラー">
+            <TweakRadio label="カラー" value={t.accent}
+              options={[{ value: "green", label: "グリーン" }, { value: "teal", label: "ティール" }, { value: "navy", label: "ネイビー" }]}
+              onChange={v => setTweak("accent", v)} />
+          </TweakSection>
+        </TweaksPanel>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="marketing" title="1. Marketing" subtitle="店舗オーナー向けLP">
+          <DCArtboard id="lp" label="LP / トップページ" width={1280} height={3960}>
+            <LP />
+          </DCArtboard>
+          <DCArtboard id="diag" label="無料店舗診断レポート — Salon Lumo" width={1100} height={1740}>
+            <DiagnosticReport />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="operator" title="2. 内部運用画面" subtitle="運用代行担当者の管理画面（PC）">
+          <DCArtboard id="ops" label="運用ダッシュボード（インタラクティブ）" width={1440} height={900}>
+            <OperatorDashboard />
+          </DCArtboard>
+          <DCArtboard id="store" label="店舗詳細 / Salon Lumo" width={1440} height={1080}>
+            <StoreDetail />
+          </DCArtboard>
+          <DCArtboard id="rev" label="口コミ分析・返信案（インタラクティブ）" width={1440} height={900}>
+            <ReviewReply />
+          </DCArtboard>
+          <DCArtboard id="cal" label="投稿カレンダー" width={1440} height={920}>
+            <PostCalendar />
+          </DCArtboard>
+          <DCArtboard id="tpl" label="業種別テンプレート" width={1440} height={920}>
+            <Templates />
+          </DCArtboard>
+          <DCArtboard id="stores" label="店舗一覧（インタラクティブ）" width={1440} height={900}>
+            <StoresListView />
+          </DCArtboard>
+          <DCArtboard id="appr" label="承認キュー（インタラクティブ）" width={1440} height={900}>
+            <ApprovalQueueView />
+          </DCArtboard>
+          <DCArtboard id="comp" label="競合分析" width={1440} height={900}>
+            <CompetitorsView />
+          </DCArtboard>
+          <DCArtboard id="settings" label="設定" width={1440} height={900}>
+            <SettingsView />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="customer" title="3. 顧客向け画面" subtitle="店舗オーナー様が見る画面">
+          <DCArtboard id="report" label="月次レポート（PC）" width={1100} height={1620}>
+            <MonthlyReport />
+          </DCArtboard>
+          <DCArtboard id="approval" label="顧客承認画面（モバイル / インタラクティブ）" width={420} height={900}>
+            <ApprovalMobile />
+          </DCArtboard>
+          <DCArtboard id="owner-pc" label="オーナーPCダッシュボード" width={1100} height={1400}>
+            <OwnerPCDashboard />
+          </DCArtboard>
+          <DCArtboard id="owner-mobile" label="オーナーホーム（モバイル）" width={420} height={900}>
+            <OwnerMobileDashboard />
+          </DCArtboard>
+          <DCArtboard id="reviews-mobile" label="口コミ返信承認（モバイル / インタラクティブ）" width={420} height={900}>
+            <ReviewsMobileView />
+          </DCArtboard>
+          <DCArtboard id="report-mobile" label="月次レポート（モバイル）" width={420} height={900}>
+            <MonthlyReportMobile />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="表示モード">
+          <TweakRadio label="View" value={t.view}
+            options={[{ value: "canvas", label: "Canvas" }, { value: "app", label: "App" }]}
+            onChange={v => setTweak("view", v)} />
+        </TweakSection>
+        <TweakSection label="アクセントカラー">
+          <TweakRadio label="カラー" value={t.accent}
+            options={[{ value: "green", label: "グリーン" }, { value: "teal", label: "ティール" }, { value: "navy", label: "ネイビー" }]}
+            onChange={v => setTweak("accent", v)} />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

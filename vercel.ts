@@ -1,4 +1,8 @@
-import { type VercelConfig } from "@vercel/config/v1";
+type VercelConfig = {
+  buildCommand: string;
+  framework: "nextjs";
+  crons: Array<{ path: string; schedule: string }>;
+};
 
 export const config: VercelConfig = {
   buildCommand: "next build",

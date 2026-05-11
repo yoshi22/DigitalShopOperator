@@ -5,6 +5,7 @@ import {
 } from "react-native";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiPost } from "../../lib/api.js";
+import { APPROVAL_ACTIONS } from "../../lib/contracts.js";
 import { StatusBadge } from "../../lib/components/StatusBadge.jsx";
 import { Stars } from "../../lib/components/Stars.jsx";
 import { colors, spacing, radius } from "../../lib/theme.js";
@@ -143,8 +144,8 @@ export default function ApprovalsScreen() {
           key={item.id}
           item={item}
           loading={processingId === item.id}
-          onApprove={(id) => approve.mutate({ targetId: id, targetType: item.type, action: "approve" })}
-          onRevise={(id, comment) => approve.mutate({ targetId: id, targetType: item.type, action: "revise", comment })}
+          onApprove={(id) => approve.mutate({ targetId: id, targetType: item.type, action: APPROVAL_ACTIONS.approve })}
+          onRevise={(id, comment) => approve.mutate({ targetId: id, targetType: item.type, action: APPROVAL_ACTIONS.revise, comment })}
         />
       ))}
     </ScrollView>
