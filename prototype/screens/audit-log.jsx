@@ -40,7 +40,7 @@ const getActionStyle = (action) => {
   return { bg: "var(--bg-soft)", color: "var(--muted)" };
 };
 
-const relTime = (ts) => {
+const auditRelTime = (ts) => {
   const mins = Math.floor((Date.now() - ts) / 60000);
   if (mins < 1) return "たった今";
   if (mins < 60) return `${mins}分前`;
@@ -193,7 +193,7 @@ const AuditLog = () => {
                     <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.5 }}>{log.target}</div>
 
                     {/* Time */}
-                    <div style={{ fontSize: 11.5, color: "var(--muted-2)", whiteSpace: "nowrap" }}>{relTime(log.ts)}</div>
+                    <div style={{ fontSize: 11.5, color: "var(--muted-2)", whiteSpace: "nowrap" }}>{auditRelTime(log.ts)}</div>
                   </div>
                 );
               })}

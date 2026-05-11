@@ -41,7 +41,14 @@ const OperatorDashboard = () => {
           right={
             <div style={{ display: "flex", gap: 8 }}>
               <button className="tc-btn tc-btn-secondary tc-btn-sm">{I.filter} 期間: 今月</button>
-              <button className="tc-btn tc-btn-primary tc-btn-sm">{I.plus} 店舗追加</button>
+              <button className="tc-btn tc-btn-secondary tc-btn-sm"
+                onClick={() => exportCSV("担当店舗一覧", [
+                  ["店舗名","業種","プラン","スコア","優先度","口コミ返信待ち","承認待ち"],
+                  ...STORES.map(s => [s.name,s.industry,s.plan,s.score,s.prio,s.reply,s.appr])
+                ])}>
+                {I.download} CSV
+              </button>
+              <button className="tc-btn tc-btn-primary tc-btn-sm" onClick={() => window.__openOnboarding?.()}>{I.plus} 店舗追加</button>
             </div>
           }
         />

@@ -30,7 +30,14 @@ const StoresListView = () => {
         <TopBar sub="Stores" title="店舗一覧"
           right={
             <div style={{ display: "flex", gap: 8 }}>
-              <button className="tc-btn tc-btn-primary tc-btn-sm">{I.plus} 新規店舗を追加</button>
+              <button className="tc-btn tc-btn-secondary tc-btn-sm"
+                onClick={() => exportCSV("店舗一覧", [
+                  ["店舗名","業種","プラン","スコア","担当","承認待ち","リスク"],
+                  ...STORES_DATA.map(s => [s.name,s.type,s.plan,s.score,s.rep,s.pending,s.risk > 0 ? "あり" : "なし"])
+                ])}>
+                {I.download} CSV
+              </button>
+              <button className="tc-btn tc-btn-primary tc-btn-sm" onClick={() => window.__openOnboarding?.()}>{I.plus} 新規店舗を追加</button>
             </div>
           }
         />
@@ -377,6 +384,7 @@ const SettingsView = () => {
     ["ng",      "NGワード"],
     ["api",     "API連携"],
     ["billing", "契約・解約"],
+    ["audit",   "監査ログ"],
   ];
 
   return (
@@ -500,8 +508,24 @@ const SettingsView = () => {
                   <div style={{ fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.7 }}>
                     解約は次回更新日の1ヶ月前までにお申し込みください。解約後もデータは90日間保持されます。
                   </div>
-                  <button className="tc-btn tc-btn-sm" style={{ marginTop: 12, background: "transparent", color: "var(--risk)", border: "1px solid #ECC5BF" }}>解約申請</button>
+                  <button className="tc-btn tc-btn-sm" style={{ marginTop: 12, background: "transparent", color: "var(--risk)", border: "1px solid #ECC5BF" }}
+                    onClick={() => window.__setScreen?.("plan")}>
+                    プラン管理・解約申請
+                  </button>
                 </div>
+              </div>
+            )}
+
+            {tab === "audit" && (
+              <div>
+                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 12 }}>操作ログ（直近）</div>
+                <div style={{ fontSize: 12.5, color: "var(--ink-2)", marginBottom: 16 }}>
+                  詳細な監査ログはサイドバー「監査ログ」から確認できます。
+                </div>
+                <button className="tc-btn tc-btn-secondary tc-btn-sm"
+                  onClick={() => window.__setScreen?.("audit")}>
+                  {I.history} 監査ログを開く
+                </button>
               </div>
             )}
           </div>

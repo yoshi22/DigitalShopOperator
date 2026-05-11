@@ -40,19 +40,28 @@ const I = {
   scissors:<Icon d={["M6 6a3 3 0 1 0 6 0 3 3 0 0 0-6 0z","M6 18a3 3 0 1 0 6 0 3 3 0 0 0-6 0z","M9 9l11 11","M20 4l-9 9"]} />,
   sparkle:<Icon d={["M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z","M19 17l.6 1.8L21 19l-1.4.6L19 21l-.6-1.4L17 19l1.4-.6z"]} />,
   download:<Icon d={["M12 4v12","M6 11l6 6 6-6","M4 20h16"]} />,
+  bot:     <Icon d={["M9.5 13h.01","M14.5 13h.01","M9.5 17a4.5 4.5 0 0 0 5 0","M12 3a3 3 0 0 1 3 3v1h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V6a3 3 0 0 1 3-3z"]} />,
+  msg:     <Icon d={["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"]} />,
+  help:    <Icon d={["M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3z","M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3","M12 17h.01"]} />,
+  history: <Icon d={["M12 8v4l3 3","M3.1 9A9 9 0 1 0 4.4 5.2"]} />,
+  onboard: <Icon d={["M9 11l3 3 8-8","M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"]} />,
 };
 
 /* ---------- Sidebar ---------- */
 const navItems = [
-  { id: "dash",   label: "Dashboard",       jp: "ダッシュボード", icon: I.home },
-  { id: "stores", label: "Stores",          jp: "店舗",          icon: I.store },
-  { id: "rev",    label: "Reviews",         jp: "口コミ",        icon: I.chat },
-  { id: "cal",    label: "Content Calendar",jp: "投稿カレンダー", icon: I.cal },
-  { id: "appr",   label: "Approvals",       jp: "承認",          icon: I.check },
-  { id: "rep",    label: "Reports",         jp: "レポート",       icon: I.doc },
-  { id: "comp",   label: "Competitors",     jp: "競合分析",       icon: I.chart },
-  { id: "tpl",    label: "Templates",       jp: "テンプレート",   icon: I.layers },
-  { id: "set",    label: "Settings",        jp: "設定",          icon: I.cog },
+  { id: "dash",   label: "Dashboard",       jp: "ダッシュボード",  icon: I.home },
+  { id: "stores", label: "Stores",          jp: "店舗",            icon: I.store },
+  { id: "rev",    label: "Reviews",         jp: "口コミ",          icon: I.chat },
+  { id: "cal",    label: "Content Calendar",jp: "投稿カレンダー",  icon: I.cal },
+  { id: "appr",   label: "Approvals",       jp: "承認",            icon: I.check },
+  { id: "rep",    label: "Reports",         jp: "レポート",        icon: I.doc },
+  { id: "ai",     label: "AI Assistant",    jp: "AI店長",          icon: I.bot },
+  { id: "comp",   label: "Competitors",     jp: "競合分析",        icon: I.chart },
+  { id: "tpl",    label: "Templates",       jp: "テンプレート",    icon: I.layers },
+  { id: "msg",    label: "Messages",        jp: "メッセージ",      icon: I.msg },
+  { id: "set",    label: "Settings",        jp: "設定",            icon: I.cog },
+  { id: "help",   label: "Help Center",     jp: "ヘルプ",          icon: I.help },
+  { id: "audit",  label: "Audit Log",       jp: "監査ログ",        icon: I.history },
 ];
 
 const Sidebar = ({ active = "dash", onSelect = () => {}, w = 224 }) => (
@@ -69,27 +78,31 @@ const Sidebar = ({ active = "dash", onSelect = () => {}, w = 224 }) => (
       </div>
     </div>
     <div style={{ padding: "8px 12px" }}>
-      <div style={{
-        display: "flex", alignItems: "center", gap: 8,
-        background: "var(--surface)", border: "1px solid var(--line)",
-        borderRadius: 8, padding: "7px 10px",
-        color: "var(--muted)", fontSize: 12,
-      }}>
+      <div role="button" tabIndex={0}
+        onClick={() => window.__openCmdk?.()}
+        onKeyDown={e => e.key === "Enter" && window.__openCmdk?.()}
+        style={{
+          display: "flex", alignItems: "center", gap: 8,
+          background: "var(--surface)", border: "1px solid var(--line)",
+          borderRadius: 8, padding: "7px 10px",
+          color: "var(--muted)", fontSize: 12, cursor: "pointer",
+          userSelect: "none",
+        }}>
         {I.search}<span>店舗・口コミ検索</span>
         <span style={{ marginLeft: "auto", fontSize: 10, padding: "1px 5px", border: "1px solid var(--line-2)", borderRadius: 4 }}>⌘K</span>
       </div>
     </div>
     <nav style={{ flex: 1, padding: "6px 8px", overflow: "auto" }} className="tc-scroll">
       <div className="tc-side-section">運用</div>
-      {navItems.slice(0, 6).map(n => (
+      {navItems.slice(0, 7).map(n => (
         <SideItem key={n.id} item={n} active={n.id === active} onClick={() => onSelect(n.id)} />
       ))}
       <div className="tc-side-section">分析</div>
-      {navItems.slice(6, 8).map(n => (
+      {navItems.slice(7, 10).map(n => (
         <SideItem key={n.id} item={n} active={n.id === active} onClick={() => onSelect(n.id)} />
       ))}
       <div className="tc-side-section">設定</div>
-      {navItems.slice(8).map(n => (
+      {navItems.slice(10).map(n => (
         <SideItem key={n.id} item={n} active={n.id === active} onClick={() => onSelect(n.id)} />
       ))}
     </nav>
@@ -129,20 +142,39 @@ const SideItem = ({ item, active, onClick }) => (
 );
 
 /* ---------- TopBar inside dashboard frames ---------- */
-const TopBar = ({ title, sub, right }) => (
-  <header style={{
-    height: 60, padding: "0 24px", borderBottom: "1px solid var(--line)",
-    display: "flex", alignItems: "center", gap: 16,
-    background: "var(--surface)",
-  }}>
-    <div style={{ flex: 1, minWidth: 0 }}>
-      <div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 500, letterSpacing: ".06em" }}>{sub}</div>
-      <div style={{ fontSize: 15, fontWeight: 700, marginTop: 1 }}>{title}</div>
-    </div>
-    {right}
-    <button className="tc-btn tc-btn-ghost tc-btn-sm" style={{ width: 32, height: 32, padding: 0, justifyContent: "center" }}>{I.bell}</button>
-  </header>
-);
+const TopBar = ({ title, sub, right }) => {
+  const [unread, setUnread] = useState(3);
+  useEffect(() => {
+    const handler = (e) => setUnread(e.detail ?? 0);
+    window.addEventListener("dso:unread-change", handler);
+    return () => window.removeEventListener("dso:unread-change", handler);
+  }, []);
+  return (
+    <header style={{
+      height: 60, padding: "0 24px", borderBottom: "1px solid var(--line)",
+      display: "flex", alignItems: "center", gap: 16,
+      background: "var(--surface)",
+    }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 500, letterSpacing: ".06em" }}>{sub}</div>
+        <div style={{ fontSize: 15, fontWeight: 700, marginTop: 1 }}>{title}</div>
+      </div>
+      {right}
+      <button className="tc-btn tc-btn-ghost tc-btn-sm"
+        onClick={() => window.__toggleNotifs?.()}
+        style={{ width: 32, height: 32, padding: 0, justifyContent: "center", position: "relative" }}>
+        {I.bell}
+        {unread > 0 && (
+          <span style={{
+            position: "absolute", top: 4, right: 4,
+            width: 8, height: 8, borderRadius: 4,
+            background: "var(--risk)", border: "1.5px solid var(--surface)",
+          }} />
+        )}
+      </button>
+    </header>
+  );
+};
 
 /* ---------- KPI / Score components ---------- */
 const KpiCard = ({ label, value, unit, delta, deltaTone = "ok", hint, sub }) => (
@@ -274,7 +306,22 @@ const useLocalState = (key, initial) => {
   return [val, set];
 };
 
+/* ---------- CSV export utility ---------- */
+const exportCSV = (filename, rows) => {
+  const csv = rows.map(r =>
+    r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename + ".csv"; a.click();
+  URL.revokeObjectURL(url);
+};
+
+const printToPDF = () => window.print();
+
 /* expose */
 Object.assign(window, {
-  I, Icon, Sidebar, TopBar, KpiCard, ScoreRow, Ring, ChannelChip, StatusBadge, Stars, Spark, ImgPh, navItems, channelMap, useLocalState
+  I, Icon, Sidebar, TopBar, KpiCard, ScoreRow, Ring, ChannelChip, StatusBadge, Stars, Spark, ImgPh,
+  navItems, channelMap, useLocalState, exportCSV, printToPDF,
 });

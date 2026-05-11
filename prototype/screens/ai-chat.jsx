@@ -1,5 +1,4 @@
 // screens/ai-chat.jsx — AI店長チャット（専用画面 + フローティングFAB）
-const { useState, useEffect, useRef, useCallback } = React;
 
 /* ---------- AI scripted responses ---------- */
 const AI_RESPONSES = [
@@ -39,10 +38,10 @@ const initMessages = [
 /* ---------- Shared chat logic hook ---------- */
 const useAIChat = () => {
   const [messages, setMessages] = useLocalState("dso:ai-chat", initMessages);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [input, setInput] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
 
-  const sendMessage = useCallback((text) => {
+  const sendMessage = React.useCallback((text) => {
     if (!text.trim()) return;
     const userMsg = { id: Date.now(), role: "user", text: text.trim(), ts: Date.now() };
     setMessages(prev => [...prev, userMsg]);
@@ -124,9 +123,9 @@ const ChatInput = ({ value, onChange, onSend, loading, placeholder = "メッセ�
    ============================================================ */
 const AIChat = () => {
   const { messages, input, setInput, loading, sendMessage } = useAIChat();
-  const bottomRef = useRef(null);
+  const bottomRef = React.useRef(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
@@ -190,11 +189,11 @@ const AIChat = () => {
    AIChatFab — Floating Action Button + Slide-over panel
    ============================================================ */
 const AIChatFab = () => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = React.useState(false);
   const { messages, input, setInput, loading, sendMessage } = useAIChat();
-  const bottomRef = useRef(null);
+  const bottomRef = React.useRef(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (open) bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open, loading]);
 

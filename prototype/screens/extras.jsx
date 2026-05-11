@@ -33,7 +33,7 @@ const StoresListView = () => {
               <button className="tc-btn tc-btn-secondary tc-btn-sm"
                 onClick={() => exportCSV("店舗一覧", [
                   ["店舗名","業種","プラン","スコア","担当","承認待ち","リスク"],
-                  ...STORES_DATA.map(s => [s.name,s.type,s.plan,s.score,"佐藤由香",s.appr,s.risk > 0 ? "あり" : "なし"])
+                  ...STORES_DATA.map(s => [s.name,s.type,s.plan,s.score,s.rep,s.pending,s.risk > 0 ? "あり" : "なし"])
                 ])}>
                 {I.download} CSV
               </button>

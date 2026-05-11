@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .env*.local
+.serena/
 
 # Expo mobile app
 mobile/node_modules/

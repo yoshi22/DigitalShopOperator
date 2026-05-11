@@ -40,14 +40,14 @@ const INIT_THREADS = [
   },
 ];
 
-const TEMPLATES = [
+const MESSAGE_TEMPLATES = [
   { label: "承認のお礼", text: "コンテンツのご確認・ご承認ありがとうございます。引き続きよろしくお願いいたします。" },
   { label: "提案送付", text: "来月の投稿計画案を作成いたしました。ご確認のうえ、ご意見をお聞かせください。" },
   { label: "状況報告", text: "今月の運用状況をご報告いたします。Googleマップのスコアが先月比で改善しています。" },
   { label: "リマインド", text: "投稿案の承認をお待ちしております。ご確認をよろしくお願いいたします。" },
 ];
 
-const relTime = (ts) => {
+const messageRelTime = (ts) => {
   const mins = Math.floor((Date.now() - ts) / 60000);
   if (mins < 60) return `${mins}分前`;
   if (mins < 1440) return `${Math.floor(mins/60)}時間前`;
@@ -132,7 +132,7 @@ const MessagesView = () => {
                       <div style={{ fontSize: 13, fontWeight: 700, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {t.store}
                       </div>
-                      <div style={{ fontSize: 10.5, color: "var(--muted-2)", flexShrink: 0 }}>{relTime(t.ts)}</div>
+                      <div style={{ fontSize: 10.5, color: "var(--muted-2)", flexShrink: 0 }}>{messageRelTime(t.ts)}</div>
                     </div>
                     <div style={{ fontSize: 12, color: "var(--ink-2)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", marginTop: 2 }}>
                       {t.lastMsg}
@@ -177,7 +177,7 @@ const MessagesView = () => {
                       {!isOp && <div style={{ fontSize: 11.5, color: "var(--muted)", marginBottom: 4 }}>{active.owner}</div>}
                       {isOp && <div style={{ fontSize: 11.5, color: "var(--muted)", marginBottom: 4 }}>佐藤 由香（担当）</div>}
                       <div className={`tc-bubble ${isOp ? "tc-bubble-user" : "tc-bubble-ai"}`}>{m.text}</div>
-                      <div style={{ fontSize: 10.5, color: "var(--muted-2)", marginTop: 4 }}>{relTime(m.ts)}</div>
+                      <div style={{ fontSize: 10.5, color: "var(--muted-2)", marginTop: 4 }}>{messageRelTime(m.ts)}</div>
                     </div>
                   );
                 })}
@@ -189,7 +189,7 @@ const MessagesView = () => {
                 <div style={{ padding: "10px 16px", borderTop: "1px solid var(--line)", background: "var(--bg-soft)" }}>
                   <div style={{ fontSize: 11.5, fontWeight: 700, color: "var(--muted)", marginBottom: 8 }}>テンプレートを挿入</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                    {TEMPLATES.map(t => (
+                    {MESSAGE_TEMPLATES.map(t => (
                       <button key={t.label} onClick={() => { setInput(t.text); setShowTemplates(false); }}
                         className="tc-btn tc-btn-secondary tc-btn-xs">{t.label}</button>
                     ))}
