@@ -231,3 +231,119 @@ button { font-family: inherit; }
   font-size: calc(var(--size) * 0.34);
   color: var(--p-700);
 }
+
+/* ---------- Chat bubbles ---------- */
+.tc-bubble {
+  max-width: 72%; padding: 10px 14px;
+  border-radius: 16px; font-size: 13.5px; line-height: 1.6;
+  word-break: break-word;
+}
+.tc-bubble-user {
+  background: var(--p-500); color: #fff;
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+.tc-bubble-ai {
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+/* ---------- Command palette overlay ---------- */
+.tc-cmdk-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(10,15,10,.45);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 14vh;
+  backdrop-filter: blur(2px);
+}
+.tc-cmdk-panel {
+  width: 560px; max-height: 62vh;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-3);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.tc-cmdk-input {
+  width: 100%; padding: 16px 18px;
+  font-size: 15px; font-family: var(--font-jp);
+  border: none; border-bottom: 1px solid var(--line);
+  background: transparent; color: var(--ink);
+  outline: none;
+}
+.tc-cmdk-list { flex: 1; overflow: auto; padding: 8px; }
+.tc-cmdk-group-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+  color: var(--muted-2); text-transform: uppercase;
+  padding: 8px 10px 4px;
+}
+.tc-cmdk-item {
+  display: flex; align-items: center; gap: 10;
+  padding: 9px 12px; border-radius: var(--r-md);
+  cursor: pointer; font-size: 13.5px; color: var(--ink-2);
+  background: none; border: none; width: 100%; text-align: left;
+  transition: background .1s;
+}
+.tc-cmdk-item:hover, .tc-cmdk-item.selected {
+  background: var(--p-50); color: var(--p-700);
+}
+.tc-cmdk-item .icon { color: var(--muted); flex: 0 0 16px; }
+.tc-cmdk-item .badge {
+  margin-left: auto; font-size: 11px; color: var(--muted-2);
+  background: var(--bg-soft); padding: 2px 8px; border-radius: 4px;
+}
+
+/* ---------- Notification drawer ---------- */
+.tc-notif-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+}
+.tc-notif-backdrop {
+  position: absolute; inset: 0;
+}
+.tc-notif-panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 380px; background: var(--surface);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--sh-3);
+  display: flex; flex-direction: column;
+}
+.tc-notif-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 12;
+  cursor: pointer; transition: background .1s;
+}
+.tc-notif-item:hover { background: var(--bg-soft); }
+.tc-notif-item.unread { border-left: 3px solid var(--p-400); }
+
+/* ---------- Onboarding step indicator ---------- */
+.tc-step-bar { display: flex; gap: 6px; align-items: center; }
+.tc-step { width: 28px; height: 4px; border-radius: 2px; background: var(--line-2); transition: background .2s; }
+.tc-step.done { background: var(--p-400); }
+.tc-step.active { background: var(--p-500); }
+
+/* ---------- Message threads ---------- */
+.tc-thread-item {
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+  cursor: pointer; transition: background .12s;
+}
+.tc-thread-item:hover, .tc-thread-item.active { background: var(--p-50); }
+.tc-thread-item.active { border-left: 3px solid var(--p-500); }
+
+/* ---------- Plan cards ---------- */
+.tc-plan-card {
+  border: 2px solid var(--line); border-radius: var(--r-lg);
+  padding: 24px; flex: 1;
+  transition: border-color .15s;
+}
+.tc-plan-card.current { border-color: var(--p-400); background: var(--p-50); }
+.tc-plan-card.recommended { border-color: var(--p-500); }
+
+/* ---------- Print / PDF ---------- */
+@media print {
+  aside, .tc-btn, .tc-tabs, [data-tweaks-panel], .tc-cmdk-overlay, .tc-notif-overlay { display: none !important; }
+  body { background: #fff; }
+  .tc-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}

@@ -48,6 +48,14 @@
 <script type="text/babel" src="screens/templates.jsx"></script>
 <script type="text/babel" src="screens/extras.jsx"></script>
 <script type="text/babel" src="screens/mobile.jsx"></script>
+<script type="text/babel" src="screens/ai-chat.jsx"></script>
+<script type="text/babel" src="screens/notifications.jsx"></script>
+<script type="text/babel" src="screens/command-palette.jsx"></script>
+<script type="text/babel" src="screens/onboarding.jsx"></script>
+<script type="text/babel" src="screens/messages.jsx"></script>
+<script type="text/babel" src="screens/plan-management.jsx"></script>
+<script type="text/babel" src="screens/help-center.jsx"></script>
+<script type="text/babel" src="screens/audit-log.jsx"></script>
 <script type="text/babel" src="app-shell.jsx"></script>
 
 <script type="text/babel" data-presets="react">
@@ -123,6 +131,24 @@ const App = () => {
           </DCArtboard>
           <DCArtboard id="settings" label="設定" width={1440} height={900}>
             <SettingsView />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="extended" title="4. 拡張機能" subtitle="新規実装 — AI店長チャット・通知・メッセージ・プラン管理など">
+          <DCArtboard id="ai-chat" label="AI店長チャット" width={1440} height={900}>
+            <AIChat />
+          </DCArtboard>
+          <DCArtboard id="messages" label="オーナー↔運用代行 メッセージ" width={1440} height={900}>
+            <MessagesView />
+          </DCArtboard>
+          <DCArtboard id="plan-mgmt" label="プラン変更・解約フロー" width={1440} height={900}>
+            <PlanManagement />
+          </DCArtboard>
+          <DCArtboard id="help" label="ヘルプセンター" width={1440} height={900}>
+            <HelpCenter />
+          </DCArtboard>
+          <DCArtboard id="audit" label="監査ログ" width={1440} height={900}>
+            <AuditLog />
           </DCArtboard>
         </DCSection>
 

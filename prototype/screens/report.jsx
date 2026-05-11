@@ -17,7 +17,7 @@ const MonthlyReport = () => (
           <div style={{ fontSize: 13, color: "var(--muted)" }}>美容室 / Standardプラン / 担当: 佐藤由香</div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          <button className="tc-btn tc-btn-secondary tc-btn-sm">{I.download} PDFで保存</button>
+          <button className="tc-btn tc-btn-secondary tc-btn-sm" onClick={() => printToPDF()}>{I.download} PDFで保存</button>
           <button className="tc-btn tc-btn-primary tc-btn-sm">オーナーへ送信</button>
         </div>
       </div>
